@@ -25,7 +25,13 @@ for (const record of source.files) {
   else if (['Dockerfile', 'Dockerfile.agent', 'Dockerfile.agent-runtime', '.goreleaser.yml'].includes(target)) target = `${inputs.upstreamPackagingArchive}/${target}`;
   requireTracked(target);
   const data = await fs.readFile(path.join(root, target));
-  assert.ok(hash(data) === record.sha256 || hash(data, true) === record.lfSha256, `Upstream source drift: ${target}`);
+  if (record.patchedLfSha256 !== undefined) {
+    assert.equal(target, record.path, `Archived upstream source cannot use a patch checksum: ${target}`);
+    assert.match(record.patchedLfSha256, /^[a-f0-9]{64}$/);
+    assert.equal(hash(data, true), record.patchedLfSha256, `FragAI source patch changed: ${target}`);
+  } else {
+    assert.ok(hash(data) === record.sha256 || hash(data, true) === record.lfSha256, `Upstream source drift: ${target}`);
+  }
 }
 for (const record of cli.files) {
   requireTracked(`third_party/mcp-cli/${record.path}`);

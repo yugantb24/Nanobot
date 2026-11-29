@@ -85,7 +85,7 @@ func TestInstallSkill(t *testing.T) {
 	configDir := t.TempDir()
 
 	s := NewServer(configDir)
-	ctx := testContext(t, map[string]string{"OBOT_URL": server.URL})
+	ctx := testContext(t, map[string]string{"FRAGAI_URL": server.URL})
 	result, err := s.installSkill(ctx, installSkillParams{SkillID: "sk1"})
 	if err != nil {
 		t.Fatalf("installSkill() failed: %v", err)

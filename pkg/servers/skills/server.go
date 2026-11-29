@@ -137,7 +137,7 @@ func (s *Server) listTools(ctx context.Context, msg mcp.Message, _ mcp.ListTools
 
 func (s *Server) callTool(ctx context.Context, msg mcp.Message, payload mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	if !s.enabled(ctx) {
-		return nil, fmt.Errorf("OBOT_URL is not configured — nanobot skill tools require an Obot platform connection")
+		return nil, fmt.Errorf("FRAGAI_URL is not configured: Nanobot skill tools require a platform connection")
 	}
 	return s.tools.Call(ctx, msg, payload)
 }

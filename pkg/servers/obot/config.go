@@ -13,6 +13,15 @@ type Config struct {
 	AuthHeader string
 }
 
+// PlatformURL returns the URL injected by the platform. The previous setting
+// stays readable while platform and Nanobot image versions are rolled out.
+func PlatformURL(env map[string]string) string {
+	if url, configured := env["FRAGAI_URL"]; configured {
+		return url
+	}
+	return env["OBOT_URL"]
+}
+
 func GetConfig(ctx context.Context) (Config, error) {
 	session := mcp.SessionFromContext(ctx)
 	if session == nil {
@@ -20,9 +29,9 @@ func GetConfig(ctx context.Context) (Config, error) {
 	}
 
 	envMap := session.GetEnvMap()
-	baseURL := envMap["OBOT_URL"]
+	baseURL := PlatformURL(envMap)
 	if baseURL == "" {
-		return Config{}, fmt.Errorf("OBOT_URL is not configured")
+		return Config{}, fmt.Errorf("FRAGAI_URL is not configured")
 	}
 
 	var authHeader string
