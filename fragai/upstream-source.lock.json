@@ -1109,7 +1109,8 @@
     {
       "path": "pkg/servers/obot/config.go",
       "sha256": "f214d3f3dea1ee485ce7e7914eaff9047e2aefa48ed7e4302c093f973e09941c",
-      "lfSha256": "3614a5fe31c21db455f3fa6e541e24b7e029e590bc60f414699f4a1058a649ac"
+      "lfSha256": "3614a5fe31c21db455f3fa6e541e24b7e029e590bc60f414699f4a1058a649ac",
+      "patchedLfSha256": "7c9d0201e4b9a3560ce2eded7f538a121dce31d6bae9d90391e74c7b35b51d0c"
     },
     {
       "path": "pkg/servers/obotmcp/config.go",
@@ -1164,12 +1165,14 @@
     {
       "path": "pkg/servers/skills/server.go",
       "sha256": "2951ea37911185d9741fc8c7b43adcbab3a873ac08a7f6012542b98075237d5e",
-      "lfSha256": "11312534521ec755af53b787aa98a31615fa5e4aa5548d688482b136745704b6"
+      "lfSha256": "11312534521ec755af53b787aa98a31615fa5e4aa5548d688482b136745704b6",
+      "patchedLfSha256": "390b9c37d00d70cc106f3388ecde753f9eebe8a7f91bf623932a0633fbb4b7bd"
     },
     {
       "path": "pkg/servers/skills/server_test.go",
       "sha256": "8c4b113d8f1254f511bedb41add4ac9e05bc8887cc73bb02f30679bc46dae6a8",
-      "lfSha256": "925848dc918a19b632b8d102c0660a1eeda446268879c2c1e929697ef16d4d85"
+      "lfSha256": "925848dc918a19b632b8d102c0660a1eeda446268879c2c1e929697ef16d4d85",
+      "patchedLfSha256": "fc83125eda5d33f5fdcc119402cccace4c7276c8fb846c7d1fb881dcf88eb7b8"
     },
     {
       "path": "pkg/servers/system/bash_env_test.go",
@@ -1179,12 +1182,14 @@
     {
       "path": "pkg/servers/system/config.go",
       "sha256": "f53d011d21d3cd86b1af25506b8f8118a29989d1bef7096a6b7e1ef5b6069bc5",
-      "lfSha256": "6fe939507f5c083e314d0b69abeb2f53926f79c3b4a45672c2b3892afcd9b60b"
+      "lfSha256": "6fe939507f5c083e314d0b69abeb2f53926f79c3b4a45672c2b3892afcd9b60b",
+      "patchedLfSha256": "60bd10497e4d4551c29bb0b724386421a6dbbc36ab8a473e8cd9f7be970d187e"
     },
     {
       "path": "pkg/servers/system/config_test.go",
       "sha256": "f9fc003978d6e580e59b37cb68789e64f7005b64e8dbf2015731665965d4d267",
-      "lfSha256": "cc537e40945f49ea14cc30723e80f4353321339f27bf8e4ed862302061565748"
+      "lfSha256": "cc537e40945f49ea14cc30723e80f4353321339f27bf8e4ed862302061565748",
+      "patchedLfSha256": "30e7cb9743420dc475968cff6fe23b6d9d534a54d9c26a4ac6410b2af131cbfc"
     },
     {
       "path": "pkg/servers/system/files.go",
