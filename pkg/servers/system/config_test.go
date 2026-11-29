@@ -456,7 +456,7 @@ func TestConfigSkillsPermissionAddsNanobotSkillsWithObotURL(t *testing.T) {
 	ctx := context.Background()
 	session := mcp.NewEmptySession(ctx)
 	session.Set(mcp.SessionEnvMapKey, map[string]string{
-		"OBOT_URL": "https://obot.example.com",
+		"FRAGAI_URL": "https://platform.example.com",
 	})
 	ctx = mcp.WithSession(ctx, session)
 
@@ -510,12 +510,12 @@ func TestConfigSkillsPermissionSkipsNanobotSkillsWithoutObotURL(t *testing.T) {
 	}
 
 	if _, ok := result.MCPServers["nanobot.skills"]; ok {
-		t.Fatal("did not expect nanobot.skills MCP server without OBOT_URL")
+		t.Fatal("did not expect nanobot.skills MCP server without a platform URL")
 	}
 
 	for _, tool := range result.Agent.Tools {
 		if tool == "nanobot.skills" {
-			t.Fatal("did not expect nanobot.skills tool without OBOT_URL")
+			t.Fatal("did not expect nanobot.skills tool without a platform URL")
 		}
 	}
 }

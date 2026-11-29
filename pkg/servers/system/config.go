@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/obot-platform/nanobot/pkg/mcp"
+	"github.com/obot-platform/nanobot/pkg/servers/obot"
 	"github.com/obot-platform/nanobot/pkg/servers/obotmcp"
 	"github.com/obot-platform/nanobot/pkg/skillformat"
 	"github.com/obot-platform/nanobot/pkg/types"
@@ -70,7 +71,7 @@ func (s *Server) config(ctx context.Context, params types.AgentConfigHook) (type
 						skillsPrompt.WriteString("\n")
 					}
 
-					if envMap["OBOT_URL"] != "" {
+					if obot.PlatformURL(envMap) != "" {
 						skillsPrompt.WriteString("\nWhen you need a new skill that is not already installed, use the searchSkills tool to search Obot.\n")
 					}
 					// Append to agent instructions
@@ -82,7 +83,7 @@ func (s *Server) config(ctx context.Context, params types.AgentConfigHook) (type
 				agent.Tools = append(agent.Tools, "nanobot.artifacts")
 				agent.Tools = append(agent.Tools, "nanobot.tasks")
 
-				if envMap["OBOT_URL"] != "" {
+				if obot.PlatformURL(envMap) != "" {
 					agent.Tools = append(agent.Tools, "nanobot.skills")
 				}
 			}
@@ -123,13 +124,13 @@ Do NOT put skill files in the session directory or workflow directory.
 		params.MCPServers["nanobot.workflow-tools"] = types.AgentConfigHookMCPServer{}
 		params.MCPServers["nanobot.artifacts"] = types.AgentConfigHookMCPServer{}
 		params.MCPServers["nanobot.tasks"] = types.AgentConfigHookMCPServer{}
-		if envMap["OBOT_URL"] != "" && agent.Permissions != nil && agent.Permissions.IsAllowed("skills") {
+		if obot.PlatformURL(envMap) != "" && agent.Permissions != nil && agent.Permissions.IsAllowed("skills") {
 			params.MCPServers["nanobot.skills"] = types.AgentConfigHookMCPServer{}
 		}
 
 		obotmcp.ConfigureIntegration(ctx, agent, &params)
 
-		if envMap["OBOT_URL"] != "" {
+		if obot.PlatformURL(envMap) != "" {
 			agent.Instructions.Instructions += messagePolicyPrompt
 		}
 	}
